@@ -9,7 +9,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type CreateSubscriberTokenResponseDto = {
   /**
-   * Novu-signed login token for the subscriber. Exchange it in the browser for an Inbox session.
+   * Novu-signed token for the subscriber. Exchange a login token in the browser for an Inbox session; send a topic grant with the subscribe request for its topic.
    */
   token: string;
   /**

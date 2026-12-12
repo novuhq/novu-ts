@@ -42,7 +42,11 @@ export type CreateSubscriberTokenRequestDto = {
    */
   scope?: Array<SubscriberTokenScopeEnum> | undefined;
   /**
-   * Token lifetime in seconds, from 1 to 3600.
+   * Topic key the subscriber may subscribe to. When set, the token is a topic grant instead of a login token: the browser sends it with its subscribe request for this topic, and it lasts at most 60 seconds. Cannot be combined with scope, subscriber, context.
+   */
+  topic?: string | undefined;
+  /**
+   * Token lifetime in seconds, from 1 to 3600 for a login token (default 3600), or from 1 to 60 for a topic grant (default 60).
    */
   expiresIn?: number | undefined;
 };
@@ -111,7 +115,8 @@ export type CreateSubscriberTokenRequestDto$Outbound = {
   } | undefined;
   subscriber?: BaseSubscriberFieldsDto$Outbound | undefined;
   scope?: Array<string> | undefined;
-  expiresIn: number;
+  topic?: string | undefined;
+  expiresIn?: number | undefined;
 };
 
 /** @internal */
@@ -127,7 +132,8 @@ export const CreateSubscriberTokenRequestDto$outboundSchema: z.ZodType<
     ])).optional(),
     subscriber: BaseSubscriberFieldsDto$outboundSchema.optional(),
     scope: z.array(SubscriberTokenScopeEnum$outboundSchema).optional(),
-    expiresIn: z.number().int().default(3600),
+    topic: z.string().optional(),
+    expiresIn: z.number().int().optional(),
   })
 );
 

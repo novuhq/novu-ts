@@ -11,7 +11,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 /**
  * Optional HTTP method override for this webhook. Defaults to the integration-level method.
  */
-export const Method = {
+export const ToolWebhookEndpointDtoMethod = {
   Post: "POST",
   Put: "PUT",
   Patch: "PATCH",
@@ -19,7 +19,9 @@ export const Method = {
 /**
  * Optional HTTP method override for this webhook. Defaults to the integration-level method.
  */
-export type Method = ClosedEnum<typeof Method>;
+export type ToolWebhookEndpointDtoMethod = ClosedEnum<
+  typeof ToolWebhookEndpointDtoMethod
+>;
 
 export type ToolWebhookEndpointDto = {
   /**
@@ -33,15 +35,19 @@ export type ToolWebhookEndpointDto = {
   /**
    * Optional HTTP method override for this webhook. Defaults to the integration-level method.
    */
-  method?: Method | undefined;
+  method?: ToolWebhookEndpointDtoMethod | undefined;
 };
 
 /** @internal */
-export const Method$inboundSchema: z.ZodNativeEnum<typeof Method> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Method));
+export const ToolWebhookEndpointDtoMethod$inboundSchema: z.ZodNativeEnum<
+  typeof ToolWebhookEndpointDtoMethod
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ToolWebhookEndpointDtoMethod)
+);
 /** @internal */
-export const Method$outboundSchema: z.ZodNativeEnum<typeof Method> =
-  Method$inboundSchema;
+export const ToolWebhookEndpointDtoMethod$outboundSchema: z.ZodNativeEnum<
+  typeof ToolWebhookEndpointDtoMethod
+> = ToolWebhookEndpointDtoMethod$inboundSchema;
 
 /** @internal */
 export const ToolWebhookEndpointDto$inboundSchema: z.ZodType<
@@ -52,7 +58,7 @@ export const ToolWebhookEndpointDto$inboundSchema: z.ZodType<
   z.object({
     url: z.string(),
     headers: z.record(z.string()).optional(),
-    method: Method$inboundSchema.optional(),
+    method: ToolWebhookEndpointDtoMethod$inboundSchema.optional(),
   })
 );
 /** @internal */
@@ -71,7 +77,7 @@ export const ToolWebhookEndpointDto$outboundSchema: z.ZodType<
   z.object({
     url: z.string(),
     headers: z.record(z.string()).optional(),
-    method: Method$outboundSchema.optional(),
+    method: ToolWebhookEndpointDtoMethod$outboundSchema.optional(),
   })
 );
 
