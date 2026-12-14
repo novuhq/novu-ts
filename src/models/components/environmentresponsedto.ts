@@ -9,6 +9,10 @@ import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { ApiKeyDto, ApiKeyDto$inboundSchema } from "./apikeydto.js";
+import {
+  SubscriberTokensSettingsDto,
+  SubscriberTokensSettingsDto$inboundSchema,
+} from "./subscribertokenssettingsdto.js";
 
 /**
  * Type of the environment
@@ -57,6 +61,10 @@ export type EnvironmentResponseDto = {
    * URL-friendly slug for the environment
    */
   slug?: string | undefined;
+  /**
+   * Present while the environment requires signed subscriber tokens
+   */
+  subscriberTokens?: SubscriberTokensSettingsDto | undefined;
 };
 
 /** @internal */
@@ -79,6 +87,7 @@ export const EnvironmentResponseDto$inboundSchema: z.ZodType<
     apiKeys: z.array(ApiKeyDto$inboundSchema).optional(),
     _parentId: z.string().optional(),
     slug: z.string().optional(),
+    subscriberTokens: SubscriberTokensSettingsDto$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",

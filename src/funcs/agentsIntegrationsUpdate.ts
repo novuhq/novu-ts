@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Update an agent integration
  *
  * @remarks
- * Update which integration a link points to (by integration **identifier**, not the internal _id).
+ * Update which integration a link points to (by integration **identifier**, not the internal _id), and which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
  */
 export function agentsIntegrationsUpdate(
   client: NovuCore,

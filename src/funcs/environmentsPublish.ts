@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Publish resources to target environment
  *
  * @remarks
- * Publishes all workflows and resources from the development environment to the target environment. Optionally specify specific resources to publish or use dryRun mode to preview changes.
+ * Publishes all workflows and resources from the development environment to the target environment. Optionally specify specific resources to publish or use dryRun mode to preview changes. When authenticating with an API key, use the secret key of the target environment: an API key can only publish to its own environment, and only from the Development environment.
  */
 export function environmentsPublish(
   client: NovuCore,

@@ -79,6 +79,26 @@ const agentsIntegrationsDelete =
       })).then((module) => module.agentsIntegrationsDelete(...args).$inspect()),
     )) as typeof import("../funcs/agentsIntegrationsDelete.js").agentsIntegrationsDelete;
 
+let agentsIntegrationsCallPlatformApi$module:
+  | Promise<typeof import("../funcs/agentsIntegrationsCallPlatformApi.js")>
+  | undefined;
+const agentsIntegrationsCallPlatformApi =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsIntegrationsCallPlatformApi.js").agentsIntegrationsCallPlatformApi
+    >
+  ) =>
+    new APIPromise(
+      (agentsIntegrationsCallPlatformApi$module ??= import(
+        "../funcs/agentsIntegrationsCallPlatformApi.js"
+      ).catch((error: unknown) => {
+        agentsIntegrationsCallPlatformApi$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentsIntegrationsCallPlatformApi(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentsIntegrationsCallPlatformApi.js").agentsIntegrationsCallPlatformApi;
+
 export class NovuIntegrations extends ClientSDK {
   /**
    * Create an agent integration
@@ -122,7 +142,7 @@ export class NovuIntegrations extends ClientSDK {
    * Update an agent integration
    *
    * @remarks
-   * Update which integration a link points to (by integration **identifier**, not the internal _id).
+   * Update which integration a link points to (by integration **identifier**, not the internal _id), and which platform events Novu forwards to the agent bridge as `onPlatformEvent`.
    */
   async update(
     request:
@@ -158,6 +178,23 @@ export class NovuIntegrations extends ClientSDK {
       identifier,
       agentIntegrationId,
       idempotencyKey,
+      options,
+    ));
+  }
+
+  /**
+   * Call the platform's API through an agent integration
+   *
+   * @remarks
+   * Calls the chat platform's own API (e.g. Slack `chat.unfurl`) with the credentials Novu holds for the integration. The platform's status and body come back unchanged. Available for agents connected through your own app, behind platform events.
+   */
+  async callPlatformApi(
+    request: operations.PlatformApiControllerCallPlatformApiRequest,
+    options?: RequestOptions,
+  ): Promise<operations.PlatformApiControllerCallPlatformApiResponse> {
+    return unwrapAsync(agentsIntegrationsCallPlatformApi(
+      this,
+      request,
       options,
     ));
   }

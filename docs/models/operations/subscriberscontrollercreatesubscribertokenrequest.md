@@ -23,6 +23,7 @@ let value: SubscribersControllerCreateSubscriberTokenRequest = {
     scope: [
       "channels:shared",
     ],
+    topic: "ticket:12345",
     expiresIn: 600,
   },
 };

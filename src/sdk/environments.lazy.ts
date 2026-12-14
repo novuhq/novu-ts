@@ -153,7 +153,7 @@ export class Environments extends ClientSDK {
    * Compare resources between environments
    *
    * @remarks
-   * Compares workflows and other resources between the development and target environments, returning detailed diff information including additions, modifications, and deletions.
+   * Compares workflows and other resources between the development and target environments, returning detailed diff information including additions, modifications, and deletions. When authenticating with an API key, use the secret key of the target environment.
    */
   async diff(
     diffEnvironmentRequestDto: components.DiffEnvironmentRequestDto,
@@ -174,7 +174,7 @@ export class Environments extends ClientSDK {
    * Publish resources to target environment
    *
    * @remarks
-   * Publishes all workflows and resources from the development environment to the target environment. Optionally specify specific resources to publish or use dryRun mode to preview changes.
+   * Publishes all workflows and resources from the development environment to the target environment. Optionally specify specific resources to publish or use dryRun mode to preview changes. When authenticating with an API key, use the secret key of the target environment: an API key can only publish to its own environment, and only from the Development environment.
    */
   async publish(
     publishEnvironmentRequestDto: components.PublishEnvironmentRequestDto,
