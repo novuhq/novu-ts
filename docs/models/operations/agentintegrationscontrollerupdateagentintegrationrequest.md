@@ -9,7 +9,11 @@ let value: AgentIntegrationsControllerUpdateAgentIntegrationRequest = {
   identifier: "<value>",
   agentIntegrationId: "<id>",
   updateAgentIntegrationRequestDto: {
-    integrationIdentifier: "<value>",
+    platformEvents: {
+      forward: [
+        "link_shared",
+      ],
+    },
   },
 };
 ```

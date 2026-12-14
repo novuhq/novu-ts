@@ -11,6 +11,10 @@ import {
   AgentIntegrationResponseIntegrationDto,
   AgentIntegrationResponseIntegrationDto$inboundSchema,
 } from "./agentintegrationresponseintegrationdto.js";
+import {
+  AgentIntegrationResponsePlatformEventsDto,
+  AgentIntegrationResponsePlatformEventsDto$inboundSchema,
+} from "./agentintegrationresponseplatformeventsdto.js";
 
 /**
  * Set when the agent–integration link received its first inbound webhook delivery.
@@ -30,6 +34,10 @@ export type AgentIntegrationResponseDto = {
    * Set when the agent–integration link received its first inbound webhook delivery.
    */
   connectedAt?: ConnectedAt | null | undefined;
+  /**
+   * Platform events forwarded to the agent bridge. Absent when none are configured.
+   */
+  platformEvents?: AgentIntegrationResponsePlatformEventsDto | undefined;
   createdAt: string;
   updatedAt: string;
   /**
@@ -72,6 +80,8 @@ export const AgentIntegrationResponseDto$inboundSchema: z.ZodType<
     _environmentId: z.string(),
     _organizationId: z.string(),
     connectedAt: z.nullable(z.lazy(() => ConnectedAt$inboundSchema)).optional(),
+    platformEvents: AgentIntegrationResponsePlatformEventsDto$inboundSchema
+      .optional(),
     createdAt: z.string(),
     updatedAt: z.string(),
     exceedsPlanLimit: z.boolean().optional(),

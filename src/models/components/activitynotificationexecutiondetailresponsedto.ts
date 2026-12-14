@@ -50,7 +50,7 @@ export type ActivityNotificationExecutionDetailResponseDto = {
    */
   providerId?: ProvidersIdEnum | undefined;
   /**
-   * Raw data of the execution
+   * Raw data of the execution. Left out for API key and OAuth requests, since it can hold provider credentials.
    */
   raw?: string | null | undefined;
   /**

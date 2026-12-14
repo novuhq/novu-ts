@@ -27,14 +27,14 @@ export type ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDir
   >;
 
 /**
- * Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned connections, `shared` returns only shared (workspace-level) connections. Omit to return both.
+ * Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level) connections. When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set.
  */
 export const ConnectionMode = {
   Subscriber: "subscriber",
   Shared: "shared",
 } as const;
 /**
- * Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned connections, `shared` returns only shared (workspace-level) connections. Omit to return both.
+ * Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level) connections. When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set.
  */
 export type ConnectionMode = ClosedEnum<typeof ConnectionMode>;
 
@@ -86,7 +86,7 @@ export type ChannelConnectionsControllerListChannelConnectionsRequest = {
    */
   subscriberId?: string | undefined;
   /**
-   * Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned connections, `shared` returns only shared (workspace-level) connections. Omit to return both.
+   * Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level) connections. When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set.
    */
   connectionMode?: ConnectionMode | undefined;
   /**

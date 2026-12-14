@@ -4,17 +4,27 @@
 
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import {
+  AgentIntegrationPlatformEventsDto,
+  AgentIntegrationPlatformEventsDto$Outbound,
+  AgentIntegrationPlatformEventsDto$outboundSchema,
+} from "./agentintegrationplatformeventsdto.js";
 
 export type UpdateAgentIntegrationRequestDto = {
   /**
    * The integration identifier this link should point to (not the internal document _id).
    */
-  integrationIdentifier: string;
+  integrationIdentifier?: string | undefined;
+  /**
+   * Platform events Novu does not handle that are forwarded to the agent bridge. Available for agents connected through your own app.
+   */
+  platformEvents?: AgentIntegrationPlatformEventsDto | undefined;
 };
 
 /** @internal */
 export type UpdateAgentIntegrationRequestDto$Outbound = {
-  integrationIdentifier: string;
+  integrationIdentifier?: string | undefined;
+  platformEvents?: AgentIntegrationPlatformEventsDto$Outbound | undefined;
 };
 
 /** @internal */
@@ -24,7 +34,8 @@ export const UpdateAgentIntegrationRequestDto$outboundSchema: z.ZodType<
   UpdateAgentIntegrationRequestDto
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    integrationIdentifier: z.string(),
+    integrationIdentifier: z.string().optional(),
+    platformEvents: AgentIntegrationPlatformEventsDto$outboundSchema.optional(),
   })
 );
 
