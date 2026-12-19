@@ -66918,7 +66918,13 @@
             "schema": {
               "type": "array",
               "items": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low",
+                  "none"
+                ]
               }
             }
           },
@@ -78725,9 +78731,10 @@
           },
           "authMethod": {
             "type": "string",
-            "description": "Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used.",
+            "description": "Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP endpoint. When omitted, `apiKey` and `secretKey` (IAM access key) are used.",
             "enum": [
-              "apiKey"
+              "apiKey",
+              "smtp"
             ]
           },
           "domain": {
@@ -78914,6 +78921,23 @@
           }
         }
       },
+      "IntegrationVerificationErrorDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "What the provider said when it rejected the saved credentials."
+          },
+          "checkedAt": {
+            "type": "string",
+            "description": "When the check ran, as an ISO 8601 date."
+          }
+        },
+        "required": [
+          "message",
+          "checkedAt"
+        ]
+      },
       "IntegrationResponseDto": {
         "type": "object",
         "properties": {
@@ -79018,6 +79042,14 @@
                 "acme"
               ]
             }
+          },
+          "verificationError": {
+            "description": "Set when the last connection test of the saved credentials was rejected by the provider. Removed once a later test passes or the credentials change.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IntegrationVerificationErrorDto"
+              }
+            ]
           }
         },
         "required": [

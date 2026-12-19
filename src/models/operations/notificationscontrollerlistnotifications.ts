@@ -5,9 +5,19 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+
+export const NotificationsControllerListNotificationsQueryParamSeverity = {
+  High: "high",
+  Medium: "medium",
+  Low: "low",
+  None: "none",
+} as const;
+export type NotificationsControllerListNotificationsQueryParamSeverity =
+  ClosedEnum<typeof NotificationsControllerListNotificationsQueryParamSeverity>;
 
 export type NotificationsControllerListNotificationsRequest = {
   /**
@@ -35,7 +45,9 @@ export type NotificationsControllerListNotificationsRequest = {
   /**
    * Array of severity levels or a single severity level
    */
-  severity?: Array<string> | undefined;
+  severity?:
+    | Array<NotificationsControllerListNotificationsQueryParamSeverity>
+    | undefined;
   /**
    * Page number for pagination
    */
@@ -80,6 +92,14 @@ export type NotificationsControllerListNotificationsResponse = {
 };
 
 /** @internal */
+export const NotificationsControllerListNotificationsQueryParamSeverity$outboundSchema:
+  z.ZodNativeEnum<
+    typeof NotificationsControllerListNotificationsQueryParamSeverity
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(NotificationsControllerListNotificationsQueryParamSeverity)
+  );
+
+/** @internal */
 export type NotificationsControllerListNotificationsRequest$Outbound = {
   channels?: Array<string> | undefined;
   templates?: Array<string> | undefined;
@@ -111,7 +131,9 @@ export const NotificationsControllerListNotificationsRequest$outboundSchema:
       emails: z.array(z.string()).optional(),
       search: z.string().optional(),
       subscriberIds: z.array(z.string()).optional(),
-      severity: z.array(z.string()).optional(),
+      severity: z.array(
+        NotificationsControllerListNotificationsQueryParamSeverity$outboundSchema,
+      ).optional(),
       page: z.number().default(0),
       limit: z.number().default(10),
       transactionId: z.string().optional(),

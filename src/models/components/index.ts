@@ -206,6 +206,7 @@ export * from "./inboxnotificationdto.js";
 export * from "./inboxsubscriberresponsedto.js";
 export * from "./integrationissueenum.js";
 export * from "./integrationresponsedto.js";
+export * from "./integrationverificationerrordto.js";
 export * from "./issueintegrationmobilelinkrequestdto.js";
 export * from "./issuetelegrammobilelinkresponsedto.js";
 export * from "./layoutcontrolsdto.js";
