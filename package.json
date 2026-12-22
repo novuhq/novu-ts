@@ -2,7 +2,22 @@
   "name": "@novu/api",
   "version": "3.22.0",
   "author": "Novu",
-  "description": "The <Inbox /> infrastructure for modern products",
+  "description": "Novu Notify TypeScript SDK: send and manage multi-channel notifications across in-app <Inbox />, email, SMS, push, and chat",
+  "keywords": [
+    "novu",
+    "novu-notify",
+    "notifications",
+    "in-app-notifications",
+    "inbox",
+    "email",
+    "sms",
+    "push",
+    "chat",
+    "workflows",
+    "ai-agents",
+    "typescript",
+    "sdk"
+  ],
   "main": "./index.js",
   "sideEffects": false,
   "repository": {
