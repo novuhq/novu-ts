@@ -26,6 +26,15 @@ let value: GetRequestResponseDto = {
     authType: "<value>",
     durationMs: 8500.25,
     source: "http",
+    redaction: {
+      hidden: [
+        "subscriber.email",
+      ],
+      wholeBlocks: [
+        "payload",
+      ],
+      filtered: [],
+    },
   },
   traces: [
     {
@@ -40,6 +49,15 @@ let value: GetRequestResponseDto = {
       environmentId: "<id>",
     },
   ],
+  redaction: {
+    hidden: [
+      "subscriber.email",
+    ],
+    wholeBlocks: [
+      "payload",
+    ],
+    filtered: [],
+  },
 };
 ```
 
@@ -49,3 +67,4 @@ let value: GetRequestResponseDto = {
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
 | `request`                                                                            | [components.RequestLogResponseDto](../../models/components/requestlogresponsedto.md) | :heavy_check_mark:                                                                   | Request details                                                                      |
 | `traces`                                                                             | [components.TraceResponseDto](../../models/components/traceresponsedto.md)[]         | :heavy_check_mark:                                                                   | Associated traces                                                                    |
+| `redaction`                                                                          | [components.RedactionNoteDto](../../models/components/redactionnotedto.md)           | :heavy_minus_sign:                                                                   | Present when values were hidden or filtered.                                         |

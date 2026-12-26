@@ -32313,1107 +32313,6 @@
         "x-speakeasy-name-override": "retrieve"
       }
     },
-    "/v1/activity/workflow-runs": {
-      "get": {
-        "description": "Retrieve a list of workflow runs with optional filtering and pagination.",
-        "operationId": "ActivityController_getWorkflowRuns",
-        "parameters": [
-          {
-            "name": "limit",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "default": 10,
-              "type": "number"
-            }
-          },
-          {
-            "name": "cursor",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "workflowIds",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "subscriberIds",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "transactionIds",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "statuses",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "processing",
-                  "completed",
-                  "error"
-                ]
-              }
-            }
-          },
-          {
-            "name": "channels",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "topicKey",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "subscriptionId",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "createdGte",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "createdLte",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "severity",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "high",
-                  "medium",
-                  "low",
-                  "none"
-                ]
-              }
-            }
-          },
-          {
-            "name": "contextKeys",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "idempotency-key",
-            "in": "header",
-            "description": "A header for idempotency purposes",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowRunsResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "405": {
-            "description": "Method Not Allowed",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "409": {
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Payload Too Large",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "414": {
-            "description": "URI Too Long",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "415": {
-            "description": "Unsupported Media Type",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Unprocessable Entity",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorDto"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "The client has sent too many requests in a given amount of time. ",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              },
-              "Retry-After": {
-                "$ref": "#/components/headers/Retry-After"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string",
-                  "example": "API rate limit exceeded"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "The server is currently unable to handle the request due to a temporary overload or scheduled maintenance, which will likely be alleviated after some delay.",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              },
-              "Retry-After": {
-                "$ref": "#/components/headers/Retry-After"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string",
-                  "example": "Please wait some time, then try again."
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "secretKey": []
-          }
-        ],
-        "summary": "List workflow runs",
-        "tags": [
-          "Activity"
-        ],
-        "x-speakeasy-group": "Activity.WorkflowRuns",
-        "x-speakeasy-name-override": "list"
-      }
-    },
-    "/v1/activity/workflow-runs/{workflowRunId}": {
-      "get": {
-        "description": "Retrieve detailed information for a specific workflow run by ID.",
-        "operationId": "ActivityController_getWorkflowRun",
-        "parameters": [
-          {
-            "name": "workflowRunId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "idempotency-key",
-            "in": "header",
-            "description": "A header for idempotency purposes",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowRunResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "405": {
-            "description": "Method Not Allowed",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "409": {
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "Payload Too Large",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "414": {
-            "description": "URI Too Long",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "415": {
-            "description": "Unsupported Media Type",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Unprocessable Entity",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationErrorDto"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "The client has sent too many requests in a given amount of time. ",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              },
-              "Retry-After": {
-                "$ref": "#/components/headers/Retry-After"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string",
-                  "example": "API rate limit exceeded"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorDto"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "The server is currently unable to handle the request due to a temporary overload or scheduled maintenance, which will likely be alleviated after some delay.",
-            "headers": {
-              "Content-Type": {
-                "$ref": "#/components/headers/Content-Type"
-              },
-              "RateLimit-Limit": {
-                "$ref": "#/components/headers/RateLimit-Limit"
-              },
-              "RateLimit-Remaining": {
-                "$ref": "#/components/headers/RateLimit-Remaining"
-              },
-              "RateLimit-Reset": {
-                "$ref": "#/components/headers/RateLimit-Reset"
-              },
-              "RateLimit-Policy": {
-                "$ref": "#/components/headers/RateLimit-Policy"
-              },
-              "Idempotency-Key": {
-                "$ref": "#/components/headers/Idempotency-Key"
-              },
-              "Idempotency-Replay": {
-                "$ref": "#/components/headers/Idempotency-Replay"
-              },
-              "Retry-After": {
-                "$ref": "#/components/headers/Retry-After"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string",
-                  "example": "Please wait some time, then try again."
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "secretKey": []
-          }
-        ],
-        "summary": "Retrieve workflow run",
-        "tags": [
-          "Activity"
-        ],
-        "x-speakeasy-group": "Activity.WorkflowRuns",
-        "x-speakeasy-name-override": "retrieve"
-      }
-    },
     "/v1/agents": {
       "post": {
         "description": "Create an agent scoped to the current environment. The identifier must be unique per environment. Set `runtime` to `managed` and supply `managedRuntime` to provision a provider-hosted agent brain.",
@@ -66918,7 +65817,13 @@
             "schema": {
               "type": "array",
               "items": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low",
+                  "none"
+                ]
               }
             }
           },
@@ -73479,7 +72384,7 @@
   "info": {
     "title": "Novu API",
     "description": "Novu REST API. Please see https://docs.novu.co/api-reference for more details.",
-    "version": "3.21.0",
+    "version": "3.22.0",
     "contact": {
       "name": "Novu Support",
       "url": "https://discord.gg/novu",
@@ -75519,6 +74424,10 @@
             "type": "string",
             "description": "The name of the step"
           },
+          "stepId": {
+            "type": "string",
+            "description": "The step identifier within its workflow, e.g. email-step"
+          },
           "_parentId": {
             "type": "string",
             "nullable": true,
@@ -75635,6 +74544,62 @@
         "required": [
           "_topicId",
           "topicKey"
+        ]
+      },
+      "RedactionFilteredFieldDto": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path of the value Filter replaced, from the root of the item.",
+            "example": "payload.otp"
+          },
+          "word": {
+            "type": "string",
+            "description": "The sensitive field entry the key matched.",
+            "example": "otp"
+          }
+        },
+        "required": [
+          "path",
+          "word"
+        ]
+      },
+      "RedactionNoteDto": {
+        "type": "object",
+        "properties": {
+          "hidden": {
+            "description": "Paths of the single values hidden from your role, which read \"••••••\". Keys and array indexes are joined with dots.",
+            "example": [
+              "subscriber.email"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "wholeBlocks": {
+            "description": "Paths of the objects hidden from your role whole: every value inside reads \"••••••\", the keys stay.",
+            "example": [
+              "payload"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "filtered": {
+            "description": "Values replaced before Novu kept them, because their key matched a sensitive field.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RedactionFilteredFieldDto"
+            }
+          }
+        },
+        "required": [
+          "hidden",
+          "wholeBlocks",
+          "filtered"
         ]
       },
       "ActivityNotificationResponseDto": {
@@ -75754,6 +74719,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
@@ -75881,6 +74854,14 @@
             ],
             "type": "string",
             "description": "Origin of the request: 'http' for API requests or 'inbound_email' for inbound mail"
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered. A filtered path starts at the field holding the value: `requestBody.payload.otp` and `responseBody.errors.otp.messages.0` inside the JSON bodies, `url.params.inviteToken` for a route parameter and `url.query.token` for a query parameter of `url`, by its decoded name. A body cut at 50 KB is no longer JSON, so its values are not listed.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
@@ -76027,544 +75008,19 @@
             "items": {
               "$ref": "#/components/schemas/TraceResponseDto"
             }
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
           "request",
           "traces"
-        ]
-      },
-      "TopicResponseDto": {
-        "type": "object",
-        "properties": {
-          "_id": {
-            "type": "string",
-            "description": "The identifier of the topic",
-            "example": "64da692e9a94fb2e6449ad06"
-          },
-          "key": {
-            "type": "string",
-            "description": "The unique key of the topic",
-            "example": "product-updates"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name of the topic",
-            "example": "Product Updates"
-          },
-          "data": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "Additional custom data associated with the topic",
-            "example": {
-              "category": "product",
-              "priority": 1
-            }
-          },
-          "createdAt": {
-            "type": "string",
-            "description": "The date the topic was created",
-            "example": "2023-08-15T00:00:00.000Z"
-          },
-          "updatedAt": {
-            "type": "string",
-            "description": "The date the topic was last updated",
-            "example": "2023-08-15T00:00:00.000Z"
-          }
-        },
-        "required": [
-          "_id",
-          "key"
-        ]
-      },
-      "WorkflowRunStepsDetailsDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Step run identifier"
-          },
-          "stepRunId": {
-            "type": "string",
-            "description": "Step identifier"
-          },
-          "stepId": {
-            "type": "string",
-            "description": "Step identifier"
-          },
-          "stepType": {
-            "type": "string",
-            "description": "Step type"
-          },
-          "providerId": {
-            "type": "string",
-            "description": "Provider identifier"
-          },
-          "status": {
-            "enum": [
-              "pending",
-              "queued",
-              "running",
-              "completed",
-              "failed",
-              "delayed",
-              "canceled",
-              "merged",
-              "skipped"
-            ],
-            "type": "string",
-            "description": "Step status"
-          }
-        },
-        "required": [
-          "id",
-          "stepRunId",
-          "stepId",
-          "stepType",
-          "status"
-        ]
-      },
-      "GetWorkflowRunsDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Workflow run id"
-          },
-          "workflowId": {
-            "type": "string",
-            "description": "Workflow identifier"
-          },
-          "workflowName": {
-            "type": "string",
-            "description": "Workflow name"
-          },
-          "organizationId": {
-            "type": "string",
-            "description": "Organization identifier"
-          },
-          "environmentId": {
-            "type": "string",
-            "description": "Environment identifier"
-          },
-          "internalSubscriberId": {
-            "type": "string",
-            "description": "Internal subscriber identifier"
-          },
-          "subscriberId": {
-            "type": "string",
-            "description": "External subscriber identifier"
-          },
-          "status": {
-            "enum": [
-              "processing",
-              "completed",
-              "error"
-            ],
-            "type": "string",
-            "description": "Workflow run status"
-          },
-          "deliveryLifecycleStatus": {
-            "enum": [
-              "pending",
-              "sent",
-              "errored",
-              "skipped",
-              "canceled",
-              "merged",
-              "delivered",
-              "interacted"
-            ],
-            "type": "string",
-            "description": "Workflow run delivery lifecycle status"
-          },
-          "deliveryLifecycleDetail": {
-            "enum": [
-              "step_condition",
-              "preference",
-              "missing_phone",
-              "missing_email",
-              "missing_push_token",
-              "missing_webhook_url",
-              "some_channels_missing_credentials",
-              "workflow_missing_channel_step",
-              "unknown_error",
-              "execution_stopped",
-              "execution_canceled_by_user"
-            ],
-            "type": "string",
-            "description": "Why the run reached its delivery lifecycle status, e.g. preference or missing_email. Absent when no reason was recorded."
-          },
-          "triggerIdentifier": {
-            "type": "string",
-            "description": "Trigger identifier"
-          },
-          "transactionId": {
-            "type": "string",
-            "description": "Transaction identifier"
-          },
-          "createdAt": {
-            "type": "string",
-            "description": "Creation timestamp"
-          },
-          "updatedAt": {
-            "type": "string",
-            "description": "Update timestamp"
-          },
-          "severity": {
-            "enum": [
-              "high",
-              "medium",
-              "low",
-              "none"
-            ],
-            "type": "string",
-            "description": "Severity"
-          },
-          "critical": {
-            "type": "boolean",
-            "description": "Critical flag"
-          },
-          "contextKeys": {
-            "description": "Context (single or multi) in which the workflow run was executed",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "topics": {
-            "description": "Topics",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TopicResponseDto"
-            }
-          },
-          "digestedWorkflowRunId": {
-            "type": "string",
-            "description": "Workflow run whose active digest this run was merged into"
-          },
-          "steps": {
-            "description": "Workflow run steps",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/WorkflowRunStepsDetailsDto"
-            }
-          }
-        },
-        "required": [
-          "id",
-          "workflowId",
-          "workflowName",
-          "organizationId",
-          "environmentId",
-          "internalSubscriberId",
-          "status",
-          "deliveryLifecycleStatus",
-          "triggerIdentifier",
-          "transactionId",
-          "createdAt",
-          "updatedAt",
-          "severity",
-          "critical",
-          "steps"
-        ]
-      },
-      "GetWorkflowRunsResponseDto": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "description": "Workflow runs data",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetWorkflowRunsDto"
-            }
-          },
-          "next": {
-            "type": "object",
-            "nullable": true,
-            "description": "Next cursor for pagination"
-          },
-          "previous": {
-            "type": "object",
-            "nullable": true,
-            "description": "Previous cursor for pagination"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "StepExecutionDetailDto": {
-        "type": "object",
-        "properties": {
-          "_id": {
-            "type": "string",
-            "description": "Unique identifier of the execution detail"
-          },
-          "createdAt": {
-            "type": "string",
-            "description": "Creation time of the execution detail"
-          },
-          "status": {
-            "description": "Status of the execution detail",
-            "$ref": "#/components/schemas/ExecutionDetailsStatusEnum"
-          },
-          "detail": {
-            "type": "string",
-            "description": "Detailed information about the execution"
-          },
-          "providerId": {
-            "type": "string",
-            "description": "Provider identifier"
-          },
-          "raw": {
-            "type": "object",
-            "nullable": true,
-            "description": "Raw data of the execution. Left out for API key and OAuth requests, since it can hold provider credentials."
-          }
-        },
-        "required": [
-          "_id",
-          "status",
-          "detail"
-        ]
-      },
-      "StepRunDto": {
-        "type": "object",
-        "properties": {
-          "stepRunId": {
-            "type": "string",
-            "description": "Step run identifier"
-          },
-          "stepId": {
-            "type": "string",
-            "description": "Step identifier"
-          },
-          "stepType": {
-            "type": "string",
-            "description": "Step type"
-          },
-          "providerId": {
-            "type": "string",
-            "description": "Provider identifier"
-          },
-          "status": {
-            "enum": [
-              "pending",
-              "queued",
-              "running",
-              "completed",
-              "failed",
-              "delayed",
-              "canceled",
-              "merged",
-              "skipped"
-            ],
-            "type": "string",
-            "description": "Step status"
-          },
-          "errorCode": {
-            "type": "string",
-            "description": "Error code recorded when the step failed, e.g. send_message_failed or job_failed"
-          },
-          "errorMessage": {
-            "type": "string",
-            "description": "Error message recorded when the step failed"
-          },
-          "createdAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Creation timestamp"
-          },
-          "updatedAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Update timestamp"
-          },
-          "executionDetails": {
-            "description": "Execution details",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StepExecutionDetailDto"
-            }
-          },
-          "digest": {
-            "description": "Optional digest for the job, including metadata and events",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/DigestMetadataDto"
-              }
-            ]
-          },
-          "scheduleExtensionsCount": {
-            "type": "number",
-            "description": "The number of times the digest/delay job has been extended to align with the subscribers schedule"
-          }
-        },
-        "required": [
-          "stepRunId",
-          "stepId",
-          "stepType",
-          "status",
-          "createdAt",
-          "updatedAt",
-          "executionDetails"
-        ]
-      },
-      "GetWorkflowRunResponseDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Workflow run id"
-          },
-          "workflowId": {
-            "type": "string",
-            "description": "Workflow identifier"
-          },
-          "workflowName": {
-            "type": "string",
-            "description": "Workflow name"
-          },
-          "organizationId": {
-            "type": "string",
-            "description": "Organization identifier"
-          },
-          "environmentId": {
-            "type": "string",
-            "description": "Environment identifier"
-          },
-          "internalSubscriberId": {
-            "type": "string",
-            "description": "Internal subscriber identifier"
-          },
-          "subscriberId": {
-            "type": "string",
-            "description": "External subscriber identifier"
-          },
-          "status": {
-            "enum": [
-              "processing",
-              "completed",
-              "error"
-            ],
-            "type": "string",
-            "description": "Workflow run status"
-          },
-          "deliveryLifecycleStatus": {
-            "enum": [
-              "pending",
-              "sent",
-              "errored",
-              "skipped",
-              "canceled",
-              "merged",
-              "delivered",
-              "interacted"
-            ],
-            "type": "string",
-            "description": "Workflow run delivery lifecycle status"
-          },
-          "deliveryLifecycleDetail": {
-            "enum": [
-              "step_condition",
-              "preference",
-              "missing_phone",
-              "missing_email",
-              "missing_push_token",
-              "missing_webhook_url",
-              "some_channels_missing_credentials",
-              "workflow_missing_channel_step",
-              "unknown_error",
-              "execution_stopped",
-              "execution_canceled_by_user"
-            ],
-            "type": "string",
-            "description": "Why the run reached its delivery lifecycle status, e.g. preference or missing_email. Absent when no reason was recorded."
-          },
-          "triggerIdentifier": {
-            "type": "string",
-            "description": "Trigger identifier"
-          },
-          "transactionId": {
-            "type": "string",
-            "description": "Transaction identifier"
-          },
-          "createdAt": {
-            "type": "string",
-            "description": "Creation timestamp"
-          },
-          "updatedAt": {
-            "type": "string",
-            "description": "Update timestamp"
-          },
-          "severity": {
-            "enum": [
-              "high",
-              "medium",
-              "low",
-              "none"
-            ],
-            "type": "string",
-            "description": "Severity"
-          },
-          "critical": {
-            "type": "boolean",
-            "description": "Critical flag"
-          },
-          "contextKeys": {
-            "description": "Context (single or multi) in which the workflow run was executed",
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "topics": {
-            "description": "Topics",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TopicResponseDto"
-            }
-          },
-          "digestedWorkflowRunId": {
-            "type": "string",
-            "description": "Workflow run whose active digest this run was merged into"
-          },
-          "steps": {
-            "description": "Step runs",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StepRunDto"
-            }
-          },
-          "payload": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "Trigger payload"
-          },
-          "overrides": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "Trigger overrides passed to the original workflow trigger"
-          }
-        },
-        "required": [
-          "id",
-          "workflowId",
-          "workflowName",
-          "organizationId",
-          "environmentId",
-          "internalSubscriberId",
-          "status",
-          "deliveryLifecycleStatus",
-          "triggerIdentifier",
-          "transactionId",
-          "createdAt",
-          "updatedAt",
-          "severity",
-          "critical",
-          "steps",
-          "payload"
         ]
       },
       "GetChartsResponseDto": {
@@ -76633,7 +75089,7 @@
             "type": "string",
             "nullable": true,
             "maxLength": 2000,
-            "description": "Message sent the first time someone opens the agent on a channel that reports it (today: the Slack Messages tab, which Slack Marketplace review requires to respond). Markdown. Omit to keep the current value. Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to null to turn it off."
+            "description": "Message sent the first time someone opens the agent on a channel that reports it (today: the Slack Messages tab). Sent as Slack mrkdwn. Omit to keep the current value. Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to null to turn it off."
           }
         }
       },
@@ -78725,9 +77181,10 @@
           },
           "authMethod": {
             "type": "string",
-            "description": "Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used.",
+            "description": "Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP endpoint. When omitted, `apiKey` and `secretKey` (IAM access key) are used.",
             "enum": [
-              "apiKey"
+              "apiKey",
+              "smtp"
             ]
           },
           "domain": {
@@ -78914,6 +77371,23 @@
           }
         }
       },
+      "IntegrationVerificationErrorDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "What the provider said when it rejected the saved credentials."
+          },
+          "checkedAt": {
+            "type": "string",
+            "description": "When the check ran, as an ISO 8601 date."
+          }
+        },
+        "required": [
+          "message",
+          "checkedAt"
+        ]
+      },
       "IntegrationResponseDto": {
         "type": "object",
         "properties": {
@@ -79018,6 +77492,14 @@
                 "acme"
               ]
             }
+          },
+          "verificationError": {
+            "description": "Set when the last connection test of the saved credentials was rejected by the provider. Removed once a later test passes or the credentials change.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IntegrationVerificationErrorDto"
+              }
+            ]
           }
         },
         "required": [
@@ -80111,6 +78593,14 @@
           "updatedAt": {
             "type": "string",
             "description": "The timestamp indicating when the subscriber was last updated, in ISO 8601 format."
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
@@ -80274,8 +78764,8 @@
         "properties": {
           "payload": {
             "type": "object",
-            "description": "Payload of the action result",
-            "additionalProperties": true
+            "additionalProperties": true,
+            "description": "Payload of the action result"
           },
           "type": {
             "description": "Type of button for the action result",
@@ -80347,8 +78837,8 @@
         "properties": {
           "data": {
             "type": "string",
-            "description": "The data associated with the actor, can be null if not applicable.",
             "nullable": true,
+            "description": "The data associated with the actor, can be null if not applicable.",
             "example": null
           },
           "type": {
@@ -80581,6 +79071,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
@@ -81393,6 +79891,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
@@ -82270,6 +80776,49 @@
           }
         }
       },
+      "TopicResponseDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "The identifier of the topic",
+            "example": "64da692e9a94fb2e6449ad06"
+          },
+          "key": {
+            "type": "string",
+            "description": "The unique key of the topic",
+            "example": "product-updates"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the topic",
+            "example": "Product Updates"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Additional custom data associated with the topic",
+            "example": {
+              "category": "product",
+              "priority": 1
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "The date the topic was created",
+            "example": "2023-08-15T00:00:00.000Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "The date the topic was last updated",
+            "example": "2023-08-15T00:00:00.000Z"
+          }
+        },
+        "required": [
+          "_id",
+          "key"
+        ]
+      },
       "SubscriberDto": {
         "type": "object",
         "properties": {
@@ -82410,6 +80959,14 @@
             "items": {
               "$ref": "#/components/schemas/SubscriptionPreferenceDto"
             }
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
@@ -82857,6 +81414,14 @@
           "severity": {
             "description": "Severity level of the notification",
             "$ref": "#/components/schemas/SeverityLevelEnum"
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
@@ -83909,6 +82474,14 @@
             "type": "string",
             "description": "The last update date of the subscription",
             "example": "2025-04-24T05:40:21Z"
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
@@ -84290,6 +82863,14 @@
             "type": "string",
             "description": "The last update date of the subscription",
             "example": "2025-04-24T05:40:21Z"
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
@@ -90111,6 +88692,14 @@
           "updatedAt": {
             "type": "string",
             "description": "The timestamp indicating when the channel endpoint was last updated, in ISO 8601 format."
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
@@ -91932,6 +90521,14 @@
           "updatedAt": {
             "type": "string",
             "description": "The timestamp indicating when the channel endpoint was last updated, in ISO 8601 format."
+          },
+          "redaction": {
+            "description": "Present when values were hidden or filtered.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RedactionNoteDto"
+              }
+            ]
           }
         },
         "required": [
@@ -94504,6 +93101,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94530,6 +93130,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94556,6 +93159,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94582,6 +93188,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94608,6 +93217,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94634,6 +93246,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94660,6 +93275,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94686,6 +93304,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94712,6 +93333,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94738,6 +93362,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94764,6 +93391,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94790,6 +93420,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94816,6 +93449,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94842,6 +93478,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94868,6 +93507,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94894,6 +93536,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     },
@@ -94920,6 +93565,9 @@
         },
         "tags": [
           "Webhooks"
+        ],
+        "x-svix-feature-flags": [
+          "environment-webhooks"
         ]
       }
     }

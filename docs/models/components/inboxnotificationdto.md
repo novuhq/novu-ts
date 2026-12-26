@@ -20,6 +20,15 @@ let value: InboxNotificationDto = {
   createdAt: "1709885650321",
   channelType: "chat",
   severity: "low",
+  redaction: {
+    hidden: [
+      "subscriber.email",
+    ],
+    wholeBlocks: [
+      "payload",
+    ],
+    filtered: [],
+  },
 };
 ```
 
@@ -51,3 +60,4 @@ let value: InboxNotificationDto = {
 | `redirect`                                                                                     | [components.RedirectDto](../../models/components/redirectdto.md)                               | :heavy_minus_sign:                                                                             | Redirect configuration for the notification                                                    |
 | `workflow`                                                                                     | [components.NotificationWorkflowDto](../../models/components/notificationworkflowdto.md)       | :heavy_minus_sign:                                                                             | Workflow associated with the notification                                                      |
 | `severity`                                                                                     | [components.SeverityLevelEnum](../../models/components/severitylevelenum.md)                   | :heavy_check_mark:                                                                             | Override the severity of the workflow                                                          |
+| `redaction`                                                                                    | [components.RedactionNoteDto](../../models/components/redactionnotedto.md)                     | :heavy_minus_sign:                                                                             | Present when values were hidden or filtered.                                                   |

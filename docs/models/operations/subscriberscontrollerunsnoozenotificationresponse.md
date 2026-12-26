@@ -32,6 +32,15 @@ let value: SubscribersControllerUnsnoozeNotificationResponse = {
     createdAt: "1717643813197",
     channelType: "email",
     severity: "low",
+    redaction: {
+      hidden: [
+        "subscriber.email",
+      ],
+      wholeBlocks: [
+        "payload",
+      ],
+      filtered: [],
+    },
   },
 };
 ```

@@ -324,11 +324,6 @@ run();
 * [list](docs/sdks/requests/README.md#list) - List activity requests
 * [retrieve](docs/sdks/requests/README.md#retrieve) - Retrieve activity request
 
-#### [Activity.WorkflowRuns](docs/sdks/workflowruns/README.md)
-
-* [list](docs/sdks/workflowruns/README.md#list) - List workflow runs
-* [retrieve](docs/sdks/workflowruns/README.md#retrieve) - Retrieve workflow run
-
 ### [Agents](docs/sdks/agents/README.md)
 
 * [create](docs/sdks/agents/README.md#create) - Create an agent
@@ -586,8 +581,6 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`activityRequestsList`](docs/sdks/requests/README.md#list) - List activity requests
 - [`activityRequestsRetrieve`](docs/sdks/requests/README.md#retrieve) - Retrieve activity request
 - [`activityTrack`](docs/sdks/activity/README.md#track) - Track provider activity and engagement events
-- [`activityWorkflowRunsList`](docs/sdks/workflowruns/README.md#list) - List workflow runs
-- [`activityWorkflowRunsRetrieve`](docs/sdks/workflowruns/README.md#retrieve) - Retrieve workflow run
 - [`agentsCreate`](docs/sdks/agents/README.md#create) - Create an agent
 - [`agentsDelete`](docs/sdks/agents/README.md#delete) - Delete an agent
 - [`agentsIntegrationsCallPlatformApi`](docs/sdks/novuintegrations/README.md#callplatformapi) - Call the platform's API through an agent integration
@@ -829,9 +822,9 @@ run();
 
 
 **Inherit from [`NovuError`](./src/models/errors/novuerror.ts)**:
-* [`PayloadValidationExceptionDto`](./src/models/errors/payloadvalidationexceptiondto.ts): Status code `400`. Applicable to 3 of 155 methods.*
-* [`SubscriberResponseDto`](./src/models/errors/subscriberresponsedto.ts): Created. Status code `409`. Applicable to 1 of 155 methods.*
-* [`TopicResponseDto`](./src/models/errors/topicresponsedto.ts): OK. Status code `409`. Applicable to 1 of 155 methods.*
+* [`PayloadValidationExceptionDto`](./src/models/errors/payloadvalidationexceptiondto.ts): Status code `400`. Applicable to 3 of 153 methods.*
+* [`SubscriberResponseDto`](./src/models/errors/subscriberresponsedto.ts): Created. Status code `409`. Applicable to 1 of 153 methods.*
+* [`TopicResponseDto`](./src/models/errors/topicresponsedto.ts): OK. Status code `409`. Applicable to 1 of 153 methods.*
 * [`ResponseValidationError`](./src/models/errors/responsevalidationerror.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>

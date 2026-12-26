@@ -32,6 +32,15 @@ let value: SubscriberResponseDto = {
   deleted: true,
   createdAt: "1710609500914",
   updatedAt: "1735681020576",
+  redaction: {
+    hidden: [
+      "subscriber.email",
+    ],
+    wholeBlocks: [
+      "payload",
+    ],
+    filtered: [],
+  },
 };
 ```
 
@@ -59,3 +68,4 @@ let value: SubscriberResponseDto = {
 | `deleted`                                                                                                                                                                      | *boolean*                                                                                                                                                                      | :heavy_check_mark:                                                                                                                                                             | Indicates whether the subscriber has been deleted.                                                                                                                             |
 | `createdAt`                                                                                                                                                                    | *string*                                                                                                                                                                       | :heavy_check_mark:                                                                                                                                                             | The timestamp indicating when the subscriber was created, in ISO 8601 format.                                                                                                  |
 | `updatedAt`                                                                                                                                                                    | *string*                                                                                                                                                                       | :heavy_check_mark:                                                                                                                                                             | The timestamp indicating when the subscriber was last updated, in ISO 8601 format.                                                                                             |
+| `redaction`                                                                                                                                                                    | [components.RedactionNoteDto](../../models/components/redactionnotedto.md)                                                                                                     | :heavy_minus_sign:                                                                                                                                                             | Present when values were hidden or filtered.                                                                                                                                   |

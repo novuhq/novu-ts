@@ -18,6 +18,10 @@ import {
 } from "./channeltypeenum.js";
 import { MessageCTA, MessageCTA$inboundSchema } from "./messagecta.js";
 import {
+  RedactionNoteDto,
+  RedactionNoteDto$inboundSchema,
+} from "./redactionnotedto.js";
+import {
   SubscriberFeedResponseDto,
   SubscriberFeedResponseDto$inboundSchema,
 } from "./subscriberfeedresponsedto.js";
@@ -151,6 +155,10 @@ export type NotificationFeedItemDto = {
    * Tags associated with the workflow that triggered the notification.
    */
   tags?: Array<string> | null | undefined;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: RedactionNoteDto | undefined;
 };
 
 /** @internal */
@@ -200,6 +208,7 @@ export const NotificationFeedItemDto$inboundSchema: z.ZodType<
     data: z.nullable(z.record(z.any())).optional(),
     overrides: z.record(z.any()).optional(),
     tags: z.nullable(z.array(z.string())).optional(),
+    redaction: RedactionNoteDto$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",

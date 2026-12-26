@@ -4,8 +4,6 @@
 
 export * from "./activitycontrollergetlogs.js";
 export * from "./activitycontrollergetrequesttraces.js";
-export * from "./activitycontrollergetworkflowrun.js";
-export * from "./activitycontrollergetworkflowruns.js";
 export * from "./agentintegrationscontrolleraddagentintegration.js";
 export * from "./agentintegrationscontrollerlistagentintegrations.js";
 export * from "./agentintegrationscontrollerremoveagentintegration.js";

@@ -24,6 +24,10 @@ import {
   ActivityTopicDto$inboundSchema,
 } from "./activitytopicdto.js";
 import {
+  RedactionNoteDto,
+  RedactionNoteDto$inboundSchema,
+} from "./redactionnotedto.js";
+import {
   SeverityLevelEnum,
   SeverityLevelEnum$inboundSchema,
 } from "./severitylevelenum.js";
@@ -117,6 +121,10 @@ export type ActivityNotificationResponseDto = {
    * Context (single or multi) in which the notification was sent
    */
   contextKeys?: Array<string> | undefined;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: RedactionNoteDto | undefined;
 };
 
 /** @internal */
@@ -149,6 +157,7 @@ export const ActivityNotificationResponseDto$inboundSchema: z.ZodType<
     severity: SeverityLevelEnum$inboundSchema.optional(),
     critical: z.boolean().optional(),
     contextKeys: z.array(z.string()).optional(),
+    redaction: RedactionNoteDto$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",

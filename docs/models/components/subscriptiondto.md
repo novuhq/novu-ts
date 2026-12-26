@@ -31,6 +31,15 @@ let value: SubscriptionDto = {
   ],
   createdAt: "2025-04-24T05:40:21Z",
   updatedAt: "2025-04-24T05:40:21Z",
+  redaction: {
+    hidden: [
+      "subscriber.email",
+    ],
+    wholeBlocks: [
+      "payload",
+    ],
+    filtered: [],
+  },
 };
 ```
 
@@ -45,3 +54,4 @@ let value: SubscriptionDto = {
 | `contextKeys`                                                                                | *string*[]                                                                                   | :heavy_minus_sign:                                                                           | Context keys that scope this subscription (e.g., tenant:org-a, project:proj-123)             | [<br/>"tenant:org-a",<br/>"project:proj-123"<br/>]                                           |
 | `createdAt`                                                                                  | *string*                                                                                     | :heavy_check_mark:                                                                           | The creation date of the subscription                                                        | 2025-04-24T05:40:21Z                                                                         |
 | `updatedAt`                                                                                  | *string*                                                                                     | :heavy_check_mark:                                                                           | The last update date of the subscription                                                     | 2025-04-24T05:40:21Z                                                                         |
+| `redaction`                                                                                  | [components.RedactionNoteDto](../../models/components/redactionnotedto.md)                   | :heavy_minus_sign:                                                                           | Present when values were hidden or filtered.                                                 |                                                                                              |

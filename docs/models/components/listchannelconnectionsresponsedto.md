@@ -30,6 +30,15 @@ let value: ListChannelConnectionsResponseDto = {
       },
       createdAt: "1720659958037",
       updatedAt: "1735640898786",
+      redaction: {
+        hidden: [
+          "subscriber.email",
+        ],
+        wholeBlocks: [
+          "payload",
+        ],
+        filtered: [],
+      },
     },
   ],
   next: "<value>",

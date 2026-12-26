@@ -36,6 +36,10 @@ import {
   PhoneEndpointDto$inboundSchema,
 } from "./phoneendpointdto.js";
 import {
+  RedactionNoteDto,
+  RedactionNoteDto$inboundSchema,
+} from "./redactionnotedto.js";
+import {
   SlackChannelEndpointDto,
   SlackChannelEndpointDto$inboundSchema,
 } from "./slackchannelendpointdto.js";
@@ -295,6 +299,10 @@ export type GetChannelEndpointResponseDto = {
    * The timestamp indicating when the channel endpoint was last updated, in ISO 8601 format.
    */
   updatedAt: string;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: RedactionNoteDto | undefined;
 };
 
 /** @internal */
@@ -387,6 +395,7 @@ export const GetChannelEndpointResponseDto$inboundSchema: z.ZodType<
     ]),
     createdAt: z.string(),
     updatedAt: z.string(),
+    redaction: RedactionNoteDto$inboundSchema.optional(),
   })
 );
 

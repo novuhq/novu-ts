@@ -67,6 +67,15 @@ let value: CreateSubscriptionsResponseDto = {
       ],
       createdAt: "2025-04-24T05:40:21Z",
       updatedAt: "2025-04-24T05:40:21Z",
+      redaction: {
+        hidden: [
+          "subscriber.email",
+        ],
+        wholeBlocks: [
+          "payload",
+        ],
+        filtered: [],
+      },
     },
   ],
   meta: {

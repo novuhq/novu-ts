@@ -65,6 +65,15 @@ let value: TopicSubscriptionResponseDto = {
       },
     },
   ],
+  redaction: {
+    hidden: [
+      "subscriber.email",
+    ],
+    wholeBlocks: [
+      "payload",
+    ],
+    filtered: [],
+  },
 };
 ```
 
@@ -79,3 +88,4 @@ let value: TopicSubscriptionResponseDto = {
 | `subscriber`                                                                                   | [components.SubscriberDto](../../models/components/subscriberdto.md)                           | :heavy_check_mark:                                                                             | Subscriber information                                                                         |                                                                                                |
 | `contextKeys`                                                                                  | *string*[]                                                                                     | :heavy_minus_sign:                                                                             | Context keys that scope this subscription (e.g., tenant:org-a, project:proj-123)               | [<br/>"tenant:org-a",<br/>"project:proj-123"<br/>]                                             |
 | `preferences`                                                                                  | [components.SubscriptionPreferenceDto](../../models/components/subscriptionpreferencedto.md)[] | :heavy_minus_sign:                                                                             | The preferences for workflows in this subscription                                             |                                                                                                |
+| `redaction`                                                                                    | [components.RedactionNoteDto](../../models/components/redactionnotedto.md)                     | :heavy_minus_sign:                                                                             | Present when values were hidden or filtered.                                                   |                                                                                                |

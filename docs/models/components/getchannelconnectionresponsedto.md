@@ -28,6 +28,15 @@ let value: GetChannelConnectionResponseDto = {
   },
   createdAt: "1732128869163",
   updatedAt: "1735632275410",
+  redaction: {
+    hidden: [
+      "subscriber.email",
+    ],
+    wholeBlocks: [
+      "payload",
+    ],
+    filtered: [],
+  },
 };
 ```
 
@@ -45,3 +54,4 @@ let value: GetChannelConnectionResponseDto = {
 | `auth`                                                                                                                       | [components.AuthDto](../../models/components/authdto.md)                                                                     | :heavy_check_mark:                                                                                                           | N/A                                                                                                                          |                                                                                                                              |
 | `createdAt`                                                                                                                  | *string*                                                                                                                     | :heavy_check_mark:                                                                                                           | The timestamp indicating when the channel endpoint was created, in ISO 8601 format.                                          |                                                                                                                              |
 | `updatedAt`                                                                                                                  | *string*                                                                                                                     | :heavy_check_mark:                                                                                                           | The timestamp indicating when the channel endpoint was last updated, in ISO 8601 format.                                     |                                                                                                                              |
+| `redaction`                                                                                                                  | [components.RedactionNoteDto](../../models/components/redactionnotedto.md)                                                   | :heavy_minus_sign:                                                                                                           | Present when values were hidden or filtered.                                                                                 |                                                                                                                              |

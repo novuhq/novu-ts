@@ -1,6 +1,6 @@
 {
   "name": "@novu/api",
-  "version": "3.22.0",
+  "version": "3.23.0",
   "author": "Novu",
   "description": "Novu Notify TypeScript SDK: send and manage multi-channel notifications across in-app <Inbox />, email, SMS, push, and chat",
   "keywords": [
