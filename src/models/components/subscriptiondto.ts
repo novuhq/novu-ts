@@ -7,6 +7,10 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  RedactionNoteDto,
+  RedactionNoteDto$inboundSchema,
+} from "./redactionnotedto.js";
 import { TopicDto, TopicDto$inboundSchema } from "./topicdto.js";
 
 /**
@@ -68,6 +72,10 @@ export type SubscriptionDto = {
    * The last update date of the subscription
    */
   updatedAt: string;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: RedactionNoteDto | undefined;
 };
 
 /** @internal */
@@ -116,6 +124,7 @@ export const SubscriptionDto$inboundSchema: z.ZodType<
     contextKeys: z.array(z.string()).optional(),
     createdAt: z.string(),
     updatedAt: z.string(),
+    redaction: RedactionNoteDto$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",

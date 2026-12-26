@@ -529,3 +529,13 @@ Based on:
 - [typescript v3.22.0] .
 ### Releases
 - [NPM v3.22.0] https://www.npmjs.com/package/@novu/api/v/3.22.0 - .
+
+## 2026-12-26 00:16:42
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v3.23.0] .
+### Releases
+- [NPM v3.23.0] https://www.npmjs.com/package/@novu/api/v/3.23.0 - .

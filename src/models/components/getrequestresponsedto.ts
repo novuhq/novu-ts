@@ -7,6 +7,10 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  RedactionNoteDto,
+  RedactionNoteDto$inboundSchema,
+} from "./redactionnotedto.js";
+import {
   RequestLogResponseDto,
   RequestLogResponseDto$inboundSchema,
 } from "./requestlogresponsedto.js";
@@ -24,6 +28,10 @@ export type GetRequestResponseDto = {
    * Associated traces
    */
   traces: Array<TraceResponseDto>;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: RedactionNoteDto | undefined;
 };
 
 /** @internal */
@@ -35,6 +43,7 @@ export const GetRequestResponseDto$inboundSchema: z.ZodType<
   z.object({
     request: RequestLogResponseDto$inboundSchema,
     traces: z.array(TraceResponseDto$inboundSchema),
+    redaction: RedactionNoteDto$inboundSchema.optional(),
   })
 );
 

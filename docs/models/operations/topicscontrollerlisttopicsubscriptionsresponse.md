@@ -69,6 +69,15 @@ let value: TopicsControllerListTopicSubscriptionsResponse = {
             },
           },
         ],
+        redaction: {
+          hidden: [
+            "subscriber.email",
+          ],
+          wholeBlocks: [
+            "payload",
+          ],
+          filtered: [],
+        },
       },
     ],
     next: null,

@@ -34,6 +34,15 @@ let value: SubscribersV1ControllerUpdateSubscriberOnlineFlagResponse = {
     deleted: false,
     createdAt: "1725943596323",
     updatedAt: "1735661089926",
+    redaction: {
+      hidden: [
+        "subscriber.email",
+      ],
+      wholeBlocks: [
+        "payload",
+      ],
+      filtered: [],
+    },
   },
 };
 ```

@@ -7,6 +7,10 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  RedactionNoteDto,
+  RedactionNoteDto$inboundSchema,
+} from "./redactionnotedto.js";
 
 /**
  * Transaction identifier
@@ -106,6 +110,10 @@ export type RequestLogResponseDto = {
    * Origin of the request: 'http' for API requests or 'inbound_email' for inbound mail
    */
   source: Source;
+  /**
+   * Present when values were hidden or filtered. A filtered path starts at the field holding the value: `requestBody.payload.otp` and `responseBody.errors.otp.messages.0` inside the JSON bodies, `url.params.inviteToken` for a route parameter and `url.query.token` for a query parameter of `url`, by its decoded name. A body cut at 50 KB is no longer JSON, so its values are not listed.
+   */
+  redaction?: RedactionNoteDto | undefined;
 };
 
 /** @internal */
@@ -157,6 +165,7 @@ export const RequestLogResponseDto$inboundSchema: z.ZodType<
     authType: z.string(),
     durationMs: z.number(),
     source: Source$inboundSchema,
+    redaction: RedactionNoteDto$inboundSchema.optional(),
   })
 );
 

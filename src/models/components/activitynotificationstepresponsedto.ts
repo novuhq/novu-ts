@@ -74,6 +74,10 @@ export type ActivityNotificationStepResponseDto = {
    */
   name?: string | undefined;
   /**
+   * The step identifier within its workflow, e.g. email-step
+   */
+  stepId?: string | undefined;
+  /**
    * The unique identifier for the parent step
    */
   parentId?: string | null | undefined;
@@ -165,6 +169,7 @@ export const ActivityNotificationStepResponseDto$inboundSchema: z.ZodType<
     ).optional(),
     _templateId: z.string(),
     name: z.string().optional(),
+    stepId: z.string().optional(),
     _parentId: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {

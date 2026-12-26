@@ -49,6 +49,15 @@ let value: NotificationFeedItemDto = {
     "tag1",
     "tag2",
   ],
+  redaction: {
+    hidden: [
+      "subscriber.email",
+    ],
+    wholeBlocks: [
+      "payload",
+    ],
+    filtered: [],
+  },
 };
 ```
 
@@ -85,3 +94,4 @@ let value: NotificationFeedItemDto = {
 | `data`                                                                                               | Record<string, *any*>                                                                                | :heavy_minus_sign:                                                                                   | The data sent with the notification.                                                                 | {<br/>"key": "value"<br/>}                                                                           |
 | `overrides`                                                                                          | Record<string, *any*>                                                                                | :heavy_minus_sign:                                                                                   | Provider-specific overrides used when triggering the notification.                                   | {<br/>"overrideKey": "overrideValue"<br/>}                                                           |
 | `tags`                                                                                               | *string*[]                                                                                           | :heavy_minus_sign:                                                                                   | Tags associated with the workflow that triggered the notification.                                   | [<br/>"tag1",<br/>"tag2"<br/>]                                                                       |
+| `redaction`                                                                                          | [components.RedactionNoteDto](../../models/components/redactionnotedto.md)                           | :heavy_minus_sign:                                                                                   | Present when values were hidden or filtered.                                                         |                                                                                                      |

@@ -22,6 +22,15 @@ let value: GetChannelEndpointResponseDto = {
   },
   createdAt: "1725091228054",
   updatedAt: "1735664020331",
+  redaction: {
+    hidden: [
+      "subscriber.email",
+    ],
+    wholeBlocks: [
+      "payload",
+    ],
+    filtered: [],
+  },
 };
 ```
 
@@ -40,3 +49,4 @@ let value: GetChannelEndpointResponseDto = {
 | `endpoint`                                                                                                               | *components.Endpoint*                                                                                                    | :heavy_check_mark:                                                                                                       | Endpoint data specific to the channel type                                                                               |                                                                                                                          |
 | `createdAt`                                                                                                              | *string*                                                                                                                 | :heavy_check_mark:                                                                                                       | The timestamp indicating when the channel endpoint was created, in ISO 8601 format.                                      |                                                                                                                          |
 | `updatedAt`                                                                                                              | *string*                                                                                                                 | :heavy_check_mark:                                                                                                       | The timestamp indicating when the channel endpoint was last updated, in ISO 8601 format.                                 |                                                                                                                          |
+| `redaction`                                                                                                              | [components.RedactionNoteDto](../../models/components/redactionnotedto.md)                                               | :heavy_minus_sign:                                                                                                       | Present when values were hidden or filtered.                                                                             |                                                                                                                          |

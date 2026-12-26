@@ -22,6 +22,10 @@ import {
   NotificationWorkflowDto,
   NotificationWorkflowDto$inboundSchema,
 } from "./notificationworkflowdto.js";
+import {
+  RedactionNoteDto,
+  RedactionNoteDto$inboundSchema,
+} from "./redactionnotedto.js";
 import { RedirectDto, RedirectDto$inboundSchema } from "./redirectdto.js";
 import {
   SeverityLevelEnum,
@@ -122,6 +126,10 @@ export type InboxNotificationDto = {
    * Override the severity of the workflow
    */
   severity: SeverityLevelEnum;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: RedactionNoteDto | undefined;
 };
 
 /** @internal */
@@ -155,6 +163,7 @@ export const InboxNotificationDto$inboundSchema: z.ZodType<
     redirect: RedirectDto$inboundSchema.optional(),
     workflow: NotificationWorkflowDto$inboundSchema.optional(),
     severity: SeverityLevelEnum$inboundSchema,
+    redaction: RedactionNoteDto$inboundSchema.optional(),
   })
 );
 

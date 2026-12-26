@@ -31,6 +31,15 @@ let value:
       },
       createdAt: "1725328375497",
       updatedAt: "1735640461995",
+      redaction: {
+        hidden: [
+          "subscriber.email",
+        ],
+        wholeBlocks: [
+          "payload",
+        ],
+        filtered: [],
+      },
     },
   };
 ```

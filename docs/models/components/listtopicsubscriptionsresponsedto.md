@@ -67,6 +67,15 @@ let value: ListTopicSubscriptionsResponseDto = {
           },
         },
       ],
+      redaction: {
+        hidden: [
+          "subscriber.email",
+        ],
+        wholeBlocks: [
+          "payload",
+        ],
+        filtered: [],
+      },
     },
   ],
   next: "<value>",

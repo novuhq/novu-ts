@@ -55,6 +55,15 @@ let value: ActivitiesResponseDto = {
           status: "<value>",
         },
       ],
+      redaction: {
+        hidden: [
+          "subscriber.email",
+        ],
+        wholeBlocks: [
+          "payload",
+        ],
+        filtered: [],
+      },
     },
   ],
   pageSize: 5496.08,

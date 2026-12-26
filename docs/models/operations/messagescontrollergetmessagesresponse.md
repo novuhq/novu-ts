@@ -55,6 +55,15 @@ let value: MessagesControllerGetMessagesResponse = {
           deleted: false,
           createdAt: "1705073857759",
           updatedAt: "1735637622608",
+          redaction: {
+            hidden: [
+              "subscriber.email",
+            ],
+            wholeBlocks: [
+              "payload",
+            ],
+            filtered: [],
+          },
         },
         template: {
           name: "<value>",
@@ -106,6 +115,15 @@ let value: MessagesControllerGetMessagesResponse = {
           "tenant:org-123",
           "region:us-east-1",
         ],
+        redaction: {
+          hidden: [
+            "subscriber.email",
+          ],
+          wholeBlocks: [
+            "payload",
+          ],
+          filtered: [],
+        },
       },
     ],
     pageSize: 4273.6,
