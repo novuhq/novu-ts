@@ -22,6 +22,15 @@ let value: GetSubscriberNotificationsResponseDto = {
       createdAt: "1713754831404",
       channelType: "sms",
       severity: "none",
+      redaction: {
+        hidden: [
+          "subscriber.email",
+        ],
+        wholeBlocks: [
+          "payload",
+        ],
+        filtered: [],
+      },
     },
   ],
   hasMore: false,

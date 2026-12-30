@@ -34,6 +34,15 @@ let value: ListSubscribersResponseDto = {
       deleted: true,
       createdAt: "1707186272785",
       updatedAt: "1735684986103",
+      redaction: {
+        hidden: [
+          "subscriber.email",
+        ],
+        wholeBlocks: [
+          "payload",
+        ],
+        filtered: [],
+      },
     },
   ],
   next: "<value>",

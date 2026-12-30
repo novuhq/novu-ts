@@ -3,14 +3,13 @@
  */
 
 import { NovuCore } from "../core.js";
-import { encodeFormQuery, encodeSimple } from "../lib/encodings.js";
+import { encodeJSON, encodeSimple } from "../lib/encodings.js";
 import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { RequestOptions } from "../lib/sdks.js";
+import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import { pathToFunc } from "../lib/url.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -27,18 +26,18 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * List workflow runs
+ * Make the agent follow a thread
  *
  * @remarks
- * Retrieve a list of workflow runs with optional filtering and pagination.
+ * Starts a conversation from a channel message that did not mention the agent. The message goes to `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing to the same message again does nothing. Slack only, for agents connected through your own app, behind platform events.
  */
-export function activityWorkflowRunsList(
+export function agentsIntegrationsSubscribeToThread(
   client: NovuCore,
-  request: operations.ActivityControllerGetWorkflowRunsRequest,
+  request: operations.ThreadSubscriptionsControllerSubscribeToThreadRequest,
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    operations.ActivityControllerGetWorkflowRunsResponse,
+    operations.ThreadSubscriptionsControllerSubscribeToThreadResponse,
     | errors.ErrorDto
     | errors.ValidationErrorDto
     | NovuError
@@ -60,12 +59,12 @@ export function activityWorkflowRunsList(
 
 async function $do(
   client: NovuCore,
-  request: operations.ActivityControllerGetWorkflowRunsRequest,
+  request: operations.ThreadSubscriptionsControllerSubscribeToThreadRequest,
   options?: RequestOptions,
 ): Promise<
   [
     Result<
-      operations.ActivityControllerGetWorkflowRunsResponse,
+      operations.ThreadSubscriptionsControllerSubscribeToThreadResponse,
       | errors.ErrorDto
       | errors.ValidationErrorDto
       | NovuError
@@ -83,36 +82,41 @@ async function $do(
   const parsed = safeParse(
     request,
     (value) =>
-      operations.ActivityControllerGetWorkflowRunsRequest$outboundSchema.parse(
-        value,
-      ),
+      operations
+        .ThreadSubscriptionsControllerSubscribeToThreadRequest$outboundSchema
+        .parse(value),
     "Input validation failed",
   );
   if (!parsed.ok) {
     return [parsed, { status: "invalid" }];
   }
   const payload = parsed.value;
-  const body = null;
-
-  const path = pathToFunc("/v1/activity/workflow-runs")();
-
-  const query = encodeFormQuery({
-    "channels": payload.channels,
-    "contextKeys": payload.contextKeys,
-    "createdGte": payload.createdGte,
-    "createdLte": payload.createdLte,
-    "cursor": payload.cursor,
-    "limit": payload.limit,
-    "severity": payload.severity,
-    "statuses": payload.statuses,
-    "subscriberIds": payload.subscriberIds,
-    "subscriptionId": payload.subscriptionId,
-    "topicKey": payload.topicKey,
-    "transactionIds": payload.transactionIds,
-    "workflowIds": payload.workflowIds,
+  const body = encodeJSON("body", payload.SubscribeToThreadRequestDto, {
+    explode: true,
   });
 
+  const pathParams = {
+    identifier: encodeSimple("identifier", payload.identifier, {
+      explode: false,
+      charEncoding: "percent",
+    }),
+    integrationIdentifier: encodeSimple(
+      "integrationIdentifier",
+      payload.integrationIdentifier,
+      { explode: false, charEncoding: "percent" },
+    ),
+  };
+  const pathResult = encodePath(
+    "/v1/agents/{identifier}/integrations/{integrationIdentifier}/thread-subscriptions",
+    pathParams,
+  );
+  if (!pathResult.ok) {
+    return [pathResult, { status: "invalid" }];
+  }
+  const path = pathResult.value;
+
   const headers = new Headers(compactMap({
+    "Content-Type": "application/json",
     Accept: "application/json",
     "idempotency-key": encodeSimple(
       "idempotency-key",
@@ -128,7 +132,7 @@ async function $do(
   const context = {
     options: client._options,
     baseURL: options?.serverURL ?? client._baseURL ?? "",
-    operationID: "ActivityController_getWorkflowRuns",
+    operationID: "ThreadSubscriptionsController_subscribeToThread",
     oAuth2Scopes: null,
 
     resolvedSecurity: requestSecurity,
@@ -152,11 +156,10 @@ async function $do(
 
   const requestRes = client._createRequest(context, {
     security: requestSecurity,
-    method: "GET",
+    method: "POST",
     baseURL: options?.serverURL,
     path: path,
     headers: headers,
-    query: query,
     body: body,
     userAgent: client._options.userAgent,
     timeoutMs: options?.timeoutMs || client._options.timeoutMs || -1,
@@ -183,7 +186,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    operations.ActivityControllerGetWorkflowRunsResponse,
+    operations.ThreadSubscriptionsControllerSubscribeToThreadResponse,
     | errors.ErrorDto
     | errors.ValidationErrorDto
     | NovuError
@@ -197,7 +200,8 @@ async function $do(
   >(
     M.json(
       200,
-      operations.ActivityControllerGetWorkflowRunsResponse$inboundSchema,
+      operations
+        .ThreadSubscriptionsControllerSubscribeToThreadResponse$inboundSchema,
       { hdrs: true, key: "Result" },
     ),
     M.jsonErr(414, errors.ErrorDto$inboundSchema),

@@ -18,6 +18,10 @@ import {
   MessageStatusEnum$inboundSchema,
 } from "./messagestatusenum.js";
 import {
+  RedactionNoteDto,
+  RedactionNoteDto$inboundSchema,
+} from "./redactionnotedto.js";
+import {
   SubscriberResponseDto,
   SubscriberResponseDto$inboundSchema,
 } from "./subscriberresponsedto.js";
@@ -169,6 +173,10 @@ export type MessageResponseDto = {
    * Context (single or multi) in which the message was sent
    */
   contextKeys?: Array<string> | undefined;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: RedactionNoteDto | undefined;
 };
 
 /** @internal */
@@ -234,6 +242,7 @@ export const MessageResponseDto$inboundSchema: z.ZodType<
     payload: z.record(z.any()).optional(),
     overrides: z.record(z.any()).optional(),
     contextKeys: z.array(z.string()).optional(),
+    redaction: RedactionNoteDto$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",

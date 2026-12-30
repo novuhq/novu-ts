@@ -59,6 +59,15 @@ let value: NotificationsControllerGetNotificationResponse = {
         status: "<value>",
       },
     ],
+    redaction: {
+      hidden: [
+        "subscriber.email",
+      ],
+      wholeBlocks: [
+        "payload",
+      ],
+      filtered: [],
+    },
   },
 };
 ```

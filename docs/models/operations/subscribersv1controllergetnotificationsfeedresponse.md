@@ -64,6 +64,15 @@ let value: SubscribersV1ControllerGetNotificationsFeedResponse = {
           "tag1",
           "tag2",
         ],
+        redaction: {
+          hidden: [
+            "subscriber.email",
+          ],
+          wholeBlocks: [
+            "payload",
+          ],
+          filtered: [],
+        },
       },
     ],
     pageSize: 2,

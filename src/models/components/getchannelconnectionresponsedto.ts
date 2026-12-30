@@ -8,6 +8,10 @@ import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { AuthDto, AuthDto$inboundSchema } from "./authdto.js";
+import {
+  RedactionNoteDto,
+  RedactionNoteDto$inboundSchema,
+} from "./redactionnotedto.js";
 import { WorkspaceDto, WorkspaceDto$inboundSchema } from "./workspacedto.js";
 
 /**
@@ -161,6 +165,9 @@ export type GetChannelConnectionResponseDto = {
    */
   contextKeys: Array<string>;
   workspace: WorkspaceDto;
+  /**
+   * The connection auth. `accessToken` is returned in full to a secret key. Dashboard members who can manage integrations get it masked to its first and last characters; other members, OAuth apps and keyless environments get a run of "•" alone, and so does every caller for a connection to Novu’s demo Slack app. Send a masked value back on update to keep the stored auth.
+   */
   auth: AuthDto;
   /**
    * The timestamp indicating when the channel endpoint was created, in ISO 8601 format.
@@ -170,6 +177,10 @@ export type GetChannelConnectionResponseDto = {
    * The timestamp indicating when the channel endpoint was last updated, in ISO 8601 format.
    */
   updatedAt: string;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: RedactionNoteDto | undefined;
 };
 
 /** @internal */
@@ -202,6 +213,7 @@ export const GetChannelConnectionResponseDto$inboundSchema: z.ZodType<
     auth: AuthDto$inboundSchema,
     createdAt: z.string(),
     updatedAt: z.string(),
+    redaction: RedactionNoteDto$inboundSchema.optional(),
   })
 );
 
