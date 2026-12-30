@@ -91,6 +91,10 @@ export type SubscriberResponseDtoData = {
    * The timestamp indicating when the subscriber was last updated, in ISO 8601 format.
    */
   updatedAt: string;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: components.RedactionNoteDto | undefined;
 };
 
 export class SubscriberResponseDto extends NovuError {
@@ -176,6 +180,10 @@ export class SubscriberResponseDto extends NovuError {
    * The timestamp indicating when the subscriber was last updated, in ISO 8601 format.
    */
   updatedAt: string;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: components.RedactionNoteDto | undefined;
 
   /** The original data that was passed to this error instance. */
   data$: SubscriberResponseDtoData;
@@ -209,6 +217,7 @@ export class SubscriberResponseDto extends NovuError {
     this.deleted = err.deleted;
     this.createdAt = err.createdAt;
     this.updatedAt = err.updatedAt;
+    if (err.redaction != null) this.redaction = err.redaction;
 
     this.name = "SubscriberResponseDto";
   }
@@ -241,6 +250,7 @@ export const SubscriberResponseDto$inboundSchema: z.ZodType<
     deleted: z.boolean(),
     createdAt: z.string(),
     updatedAt: z.string(),
+    redaction: components.RedactionNoteDto$inboundSchema.optional(),
     request$: z.instanceof(Request),
     response$: z.instanceof(Response),
     body$: z.string(),

@@ -15,18 +15,6 @@ actions:
         - "lang": "typescript"
           "label": "TypeScript"
           "source": "import { Novu } from \"@novu/api\";\n\nconst novu = new Novu({\n  secretKey: \"YOUR_SECRET_KEY_HERE\",\n});\n\nasync function run() {\n  const result = await novu.activity.requests.retrieve(\"<id>\");\n\n  console.log(result);\n}\n\nrun();"
-  - target: $["paths"]["/v1/activity/workflow-runs"]["get"]
-    update:
-      "x-codeSamples":
-        - "lang": "typescript"
-          "label": "TypeScript"
-          "source": "import { Novu } from \"@novu/api\";\n\nconst novu = new Novu({\n  secretKey: \"YOUR_SECRET_KEY_HERE\",\n});\n\nasync function run() {\n  const result = await novu.activity.workflowRuns.list({});\n\n  console.log(result);\n}\n\nrun();"
-  - target: $["paths"]["/v1/activity/workflow-runs/{workflowRunId}"]["get"]
-    update:
-      "x-codeSamples":
-        - "lang": "typescript"
-          "label": "TypeScript"
-          "source": "import { Novu } from \"@novu/api\";\n\nconst novu = new Novu({\n  secretKey: \"YOUR_SECRET_KEY_HERE\",\n});\n\nasync function run() {\n  const result = await novu.activity.workflowRuns.retrieve(\"<id>\");\n\n  console.log(result);\n}\n\nrun();"
   - target: $["paths"]["/v1/agents"]["get"]
     update:
       "x-codeSamples":
@@ -99,6 +87,12 @@ actions:
         - "lang": "typescript"
           "label": "TypeScript"
           "source": "import { Novu } from \"@novu/api\";\n\nconst novu = new Novu({\n  secretKey: \"YOUR_SECRET_KEY_HERE\",\n});\n\nasync function run() {\n  const result = await novu.agents.integrations.callPlatformApi({\n    identifier: \"<value>\",\n    integrationIdentifier: \"<value>\",\n    platformApiProxyRequestDto: {\n      method: \"POST\",\n      path: \"/chat.unfurl\",\n    },\n  });\n\n  console.log(result);\n}\n\nrun();"
+  - target: $["paths"]["/v1/agents/{identifier}/integrations/{integrationIdentifier}/thread-subscriptions"]["post"]
+    update:
+      "x-codeSamples":
+        - "lang": "typescript"
+          "label": "TypeScript"
+          "source": "import { Novu } from \"@novu/api\";\n\nconst novu = new Novu({\n  secretKey: \"YOUR_SECRET_KEY_HERE\",\n});\n\nasync function run() {\n  const result = await novu.agents.integrations.subscribeToThread({\n    identifier: \"<value>\",\n    integrationIdentifier: \"<value>\",\n    subscribeToThreadRequestDto: {\n      channelId: \"C0123456789\",\n      messageId: \"1735290000.000100\",\n    },\n  });\n\n  console.log(result);\n}\n\nrun();"
   - target: $["paths"]["/v1/channel-connections"]["get"]
     update:
       "x-codeSamples":

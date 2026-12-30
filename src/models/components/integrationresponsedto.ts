@@ -16,6 +16,10 @@ import {
   CredentialsDto,
   CredentialsDto$inboundSchema,
 } from "./credentialsdto.js";
+import {
+  IntegrationVerificationErrorDto,
+  IntegrationVerificationErrorDto$inboundSchema,
+} from "./integrationverificationerrordto.js";
 import { StepFilterDto, StepFilterDto$inboundSchema } from "./stepfilterdto.js";
 
 /**
@@ -121,6 +125,10 @@ export type IntegrationResponseDto = {
    * JSONLogic used at send time to select this integration. Takes precedence over `conditions`.
    */
   rules?: { [k: string]: any } | null | undefined;
+  /**
+   * Set when the last connection test of the saved credentials was rejected by the provider. Removed once a later test passes or the credentials change.
+   */
+  verificationError?: IntegrationVerificationErrorDto | undefined;
 };
 
 /** @internal */
@@ -159,6 +167,7 @@ export const IntegrationResponseDto$inboundSchema: z.ZodType<
     primary: z.boolean(),
     conditions: z.array(StepFilterDto$inboundSchema).optional(),
     rules: z.nullable(z.record(z.any())).optional(),
+    verificationError: IntegrationVerificationErrorDto$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",

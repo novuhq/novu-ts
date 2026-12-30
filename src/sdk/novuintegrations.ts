@@ -6,6 +6,7 @@ import { agentsIntegrationsCallPlatformApi } from "../funcs/agentsIntegrationsCa
 import { agentsIntegrationsCreate } from "../funcs/agentsIntegrationsCreate.js";
 import { agentsIntegrationsDelete } from "../funcs/agentsIntegrationsDelete.js";
 import { agentsIntegrationsList } from "../funcs/agentsIntegrationsList.js";
+import { agentsIntegrationsSubscribeToThread } from "../funcs/agentsIntegrationsSubscribeToThread.js";
 import { agentsIntegrationsUpdate } from "../funcs/agentsIntegrationsUpdate.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
@@ -105,6 +106,25 @@ export class NovuIntegrations extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.PlatformApiControllerCallPlatformApiResponse> {
     return unwrapAsync(agentsIntegrationsCallPlatformApi(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Make the agent follow a thread
+   *
+   * @remarks
+   * Starts a conversation from a channel message that did not mention the agent. The message goes to `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing to the same message again does nothing. Slack only, for agents connected through your own app, behind platform events.
+   */
+  async subscribeToThread(
+    request: operations.ThreadSubscriptionsControllerSubscribeToThreadRequest,
+    options?: RequestOptions,
+  ): Promise<
+    operations.ThreadSubscriptionsControllerSubscribeToThreadResponse
+  > {
+    return unwrapAsync(agentsIntegrationsSubscribeToThread(
       this,
       request,
       options,

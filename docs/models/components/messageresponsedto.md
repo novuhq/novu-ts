@@ -37,6 +37,15 @@ let value: MessageResponseDto = {
     deleted: false,
     createdAt: "1705073857759",
     updatedAt: "1735637622608",
+    redaction: {
+      hidden: [
+        "subscriber.email",
+      ],
+      wholeBlocks: [
+        "payload",
+      ],
+      filtered: [],
+    },
   },
   template: {
     name: "<value>",
@@ -88,6 +97,15 @@ let value: MessageResponseDto = {
     "tenant:org-123",
     "region:us-east-1",
   ],
+  redaction: {
+    hidden: [
+      "subscriber.email",
+    ],
+    wholeBlocks: [
+      "payload",
+    ],
+    filtered: [],
+  },
 };
 ```
 
@@ -130,3 +148,4 @@ let value: MessageResponseDto = {
 | `payload`                                                                                                            | Record<string, *any*>                                                                                                | :heavy_minus_sign:                                                                                                   | The payload that was used to send the notification trigger                                                           |                                                                                                                      |
 | `overrides`                                                                                                          | Record<string, *any*>                                                                                                | :heavy_minus_sign:                                                                                                   | Provider specific overrides used when triggering the notification                                                    |                                                                                                                      |
 | `contextKeys`                                                                                                        | *string*[]                                                                                                           | :heavy_minus_sign:                                                                                                   | Context (single or multi) in which the message was sent                                                              | [<br/>"tenant:org-123",<br/>"region:us-east-1"<br/>]                                                                 |
+| `redaction`                                                                                                          | [components.RedactionNoteDto](../../models/components/redactionnotedto.md)                                           | :heavy_minus_sign:                                                                                                   | Present when values were hidden or filtered.                                                                         |                                                                                                                      |

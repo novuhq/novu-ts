@@ -19,17 +19,15 @@ export type DomainDiagnosticIssueDtoCode = ClosedEnum<
   typeof DomainDiagnosticIssueDtoCode
 >;
 
-export const DomainDiagnosticIssueDtoSeverity = {
+export const Severity = {
   Warn: "warn",
   Error: "error",
 } as const;
-export type DomainDiagnosticIssueDtoSeverity = ClosedEnum<
-  typeof DomainDiagnosticIssueDtoSeverity
->;
+export type Severity = ClosedEnum<typeof Severity>;
 
 export type DomainDiagnosticIssueDto = {
   code: DomainDiagnosticIssueDtoCode;
-  severity: DomainDiagnosticIssueDtoSeverity;
+  severity: Severity;
   message: string;
   /**
    * Plain-language remediation guidance
@@ -45,11 +43,8 @@ export const DomainDiagnosticIssueDtoCode$inboundSchema: z.ZodNativeEnum<
 );
 
 /** @internal */
-export const DomainDiagnosticIssueDtoSeverity$inboundSchema: z.ZodNativeEnum<
-  typeof DomainDiagnosticIssueDtoSeverity
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(DomainDiagnosticIssueDtoSeverity)
-);
+export const Severity$inboundSchema: z.ZodNativeEnum<typeof Severity> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Severity));
 
 /** @internal */
 export const DomainDiagnosticIssueDto$inboundSchema: z.ZodType<
@@ -59,7 +54,7 @@ export const DomainDiagnosticIssueDto$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     code: DomainDiagnosticIssueDtoCode$inboundSchema,
-    severity: DomainDiagnosticIssueDtoSeverity$inboundSchema,
+    severity: Severity$inboundSchema,
     message: z.string(),
     fix: z.string(),
   })

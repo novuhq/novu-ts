@@ -46,6 +46,15 @@ let value: SubscribersV1ControllerMarkActionAsSeenResponse = {
       deleted: false,
       createdAt: "1705073857759",
       updatedAt: "1735637622608",
+      redaction: {
+        hidden: [
+          "subscriber.email",
+        ],
+        wholeBlocks: [
+          "payload",
+        ],
+        filtered: [],
+      },
     },
     template: {
       name: "<value>",
@@ -97,6 +106,15 @@ let value: SubscribersV1ControllerMarkActionAsSeenResponse = {
       "tenant:org-123",
       "region:us-east-1",
     ],
+    redaction: {
+      hidden: [
+        "subscriber.email",
+      ],
+      wholeBlocks: [
+        "payload",
+      ],
+      filtered: [],
+    },
   },
 };
 ```

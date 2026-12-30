@@ -4,8 +4,6 @@
 
 export * from "./activitycontrollergetlogs.js";
 export * from "./activitycontrollergetrequesttraces.js";
-export * from "./activitycontrollergetworkflowrun.js";
-export * from "./activitycontrollergetworkflowruns.js";
 export * from "./agentintegrationscontrolleraddagentintegration.js";
 export * from "./agentintegrationscontrollerlistagentintegrations.js";
 export * from "./agentintegrationscontrollerremoveagentintegration.js";
@@ -128,6 +126,7 @@ export * from "./subscribersv1controllermarkmessagesas.js";
 export * from "./subscribersv1controllermodifysubscriberchannel.js";
 export * from "./subscribersv1controllerupdatesubscriberchannel.js";
 export * from "./subscribersv1controllerupdatesubscriberonlineflag.js";
+export * from "./threadsubscriptionscontrollersubscribetothread.js";
 export * from "./topicscontrollercreatetopicsubscriptions.js";
 export * from "./topicscontrollerdeletetopic.js";
 export * from "./topicscontrollerdeletetopicsubscriptions.js";

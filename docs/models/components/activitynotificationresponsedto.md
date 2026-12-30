@@ -52,6 +52,15 @@ let value: ActivityNotificationResponseDto = {
       status: "<value>",
     },
   ],
+  redaction: {
+    hidden: [
+      "subscriber.email",
+    ],
+    wholeBlocks: [
+      "payload",
+    ],
+    filtered: [],
+  },
 };
 ```
 
@@ -81,3 +90,4 @@ let value: ActivityNotificationResponseDto = {
 | `severity`                                                                                                                   | [components.SeverityLevelEnum](../../models/components/severitylevelenum.md)                                                 | :heavy_minus_sign:                                                                                                           | Override the severity of the workflow                                                                                        |
 | `critical`                                                                                                                   | *boolean*                                                                                                                    | :heavy_minus_sign:                                                                                                           | Criticality of the notification                                                                                              |
 | `contextKeys`                                                                                                                | *string*[]                                                                                                                   | :heavy_minus_sign:                                                                                                           | Context (single or multi) in which the notification was sent                                                                 |
+| `redaction`                                                                                                                  | [components.RedactionNoteDto](../../models/components/redactionnotedto.md)                                                   | :heavy_minus_sign:                                                                                                           | Present when values were hidden or filtered.                                                                                 |

@@ -11,6 +11,10 @@ import {
   ChannelSettingsDto,
   ChannelSettingsDto$inboundSchema,
 } from "./channelsettingsdto.js";
+import {
+  RedactionNoteDto,
+  RedactionNoteDto$inboundSchema,
+} from "./redactionnotedto.js";
 
 export type SubscriberResponseDto = {
   /**
@@ -95,6 +99,10 @@ export type SubscriberResponseDto = {
    * The timestamp indicating when the subscriber was last updated, in ISO 8601 format.
    */
   updatedAt: string;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: RedactionNoteDto | undefined;
 };
 
 /** @internal */
@@ -124,6 +132,7 @@ export const SubscriberResponseDto$inboundSchema: z.ZodType<
     deleted: z.boolean(),
     createdAt: z.string(),
     updatedAt: z.string(),
+    redaction: RedactionNoteDto$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",

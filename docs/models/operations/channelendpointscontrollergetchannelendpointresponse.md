@@ -30,6 +30,15 @@ let value: ChannelEndpointsControllerGetChannelEndpointResponse = {
     },
     createdAt: "1708230094902",
     updatedAt: "1735667248047",
+    redaction: {
+      hidden: [
+        "subscriber.email",
+      ],
+      wholeBlocks: [
+        "payload",
+      ],
+      filtered: [],
+    },
   },
 };
 ```

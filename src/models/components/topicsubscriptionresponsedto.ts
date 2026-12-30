@@ -7,6 +7,10 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  RedactionNoteDto,
+  RedactionNoteDto$inboundSchema,
+} from "./redactionnotedto.js";
 import { SubscriberDto, SubscriberDto$inboundSchema } from "./subscriberdto.js";
 import {
   SubscriptionPreferenceDto,
@@ -46,6 +50,10 @@ export type TopicSubscriptionResponseDto = {
    * The preferences for workflows in this subscription
    */
   preferences?: Array<SubscriptionPreferenceDto> | undefined;
+  /**
+   * Present when values were hidden or filtered.
+   */
+  redaction?: RedactionNoteDto | undefined;
 };
 
 /** @internal */
@@ -62,6 +70,7 @@ export const TopicSubscriptionResponseDto$inboundSchema: z.ZodType<
     subscriber: SubscriberDto$inboundSchema,
     contextKeys: z.array(z.string()).optional(),
     preferences: z.array(SubscriptionPreferenceDto$inboundSchema).optional(),
+    redaction: RedactionNoteDto$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "_id": "id",

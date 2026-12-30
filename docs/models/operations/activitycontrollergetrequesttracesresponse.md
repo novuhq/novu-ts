@@ -6,7 +6,21 @@
 import { ActivityControllerGetRequestTracesResponse } from "@novu/api/models/operations";
 
 let value: ActivityControllerGetRequestTracesResponse = {
-  headers: {},
+  headers: {
+    "key": [
+      "<value 1>",
+      "<value 2>",
+    ],
+    "key1": [
+      "<value 1>",
+      "<value 2>",
+    ],
+    "key2": [
+      "<value 1>",
+      "<value 2>",
+      "<value 3>",
+    ],
+  },
   result: {
     request: {
       id: "<id>",
@@ -28,8 +42,26 @@ let value: ActivityControllerGetRequestTracesResponse = {
       authType: "<value>",
       durationMs: 8500.25,
       source: "http",
+      redaction: {
+        hidden: [
+          "subscriber.email",
+        ],
+        wholeBlocks: [
+          "payload",
+        ],
+        filtered: [],
+      },
     },
     traces: [],
+    redaction: {
+      hidden: [
+        "subscriber.email",
+      ],
+      wholeBlocks: [
+        "payload",
+      ],
+      filtered: [],
+    },
   },
 };
 ```
